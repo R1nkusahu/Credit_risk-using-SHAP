@@ -58,7 +58,7 @@ form.addEventListener("submit", async e => {
     countUp(p);
     $("verdict").textContent = r.Result;
     $("detail").textContent = `High risk starts at ${(r.Threshold * 100).toFixed(1)}% (the line on the gauge).`;
-    if (innerWidth < 760) aside.scrollIntoView({ behavior: "smooth" });
+    if (innerWidth <= 1100) aside.scrollIntoView({ behavior: "smooth" });
   } catch (err) {
     aside.style.removeProperty("--tone");
     $("arc").style.strokeDasharray = "0 100";
