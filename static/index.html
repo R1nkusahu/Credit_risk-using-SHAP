@@ -1,61 +1,159 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credit risk check</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-<div class="page">
-<section class="profile">
-  <h1>Credit risk,<br>checked in seconds</h1>
-  <img src="/static/profile.jpeg" alt="Portrait of the app's creator" width="465" height="1164">
-  <p>Built by <a href="https://github.com/R1nkusahu" target="_blank" rel="noopener">R1nkusahu</a></p>
-</section>
-<div class="content">
-<header>
-  <p>Enter an application to estimate the chance of default.</p>
-  <div class="samples">
-    <button type="button" data-sample="low">Fill low-risk sample</button>
-    <button type="button" data-sample="high">Fill high-risk sample</button>
-  </div>
-</header>
-<main>
-<form id="form">
-  <fieldset><legend>Applicant</legend>
-    <label>Age<input name="person_age" type="number" min="18" max="100" required></label>
-    <label>Annual income<input name="person_income" type="number" min="1" step="any" required></label>
-    <label>Home ownership<select name="person_home_ownership"><option>RENT</option><option>MORTGAGE</option><option>OWN</option><option>OTHER</option></select></label>
-    <label>Years employed<input name="person_emp_length" type="number" min="0" max="60" required></label>
-  </fieldset>
-  <fieldset><legend>Loan</legend>
-    <label>Purpose<select name="loan_intent"><option value="PERSONAL">Personal</option><option value="EDUCATION">Education</option><option value="MEDICAL">Medical</option><option value="VENTURE">Venture</option><option value="HOMEIMPROVEMENT">Home improvement</option><option value="DEBTCONSOLIDATION">Debt consolidation</option></select></label>
-    <label>Grade<select name="loan_grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-    <label>Amount<input name="loan_amnt" type="number" min="1" step="any" required></label>
-    <label>Interest rate (%)<input name="loan_int_rate" type="number" min="0" max="50" step="0.01" required></label>
-  </fieldset>
-  <fieldset><legend>Credit history</legend>
-    <label>Previous default<select name="cb_person_default_on_file"><option value="N">No</option><option value="Y">Yes</option></select></label>
-    <label>History length (years)<input name="cb_person_cred_hist_length" type="number" min="0" max="60" required></label>
-  </fieldset>
-  <button id="submit" type="submit">Check risk</button>
-</form>
-<aside aria-live="polite">
-  <svg viewBox="0 0 200 115" role="img" aria-label="Default probability gauge">
-    <path class="track" d="M20 100a80 80 0 0 1 160 0"/>
-    <path id="arc" d="M20 100a80 80 0 0 1 160 0" pathLength="100"/>
-    <line id="mark" x1="12" y1="100" x2="34" y2="100"/>
-  </svg>
-  <output id="pct">–</output>
-  <h2 id="verdict">No result yet</h2>
-  <p id="detail">Fill in the form and select Check risk.</p>
-  <p>Loan is <strong id="ratio">–</strong> of annual income</p>
-</aside>
-</main>
-</div>
-</div>
-<script src="/static/script.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credit risk check</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <section class="profile">
+        <h1>Hi, welcome.<br />Let's check your credit risk</h1>
+        <img
+          src="/static/profile.jpeg"
+          alt="Portrait of the app's creator"
+          width="465"
+          height="1164"
+        />
+        <p>
+          Built by
+          <a href="https://github.com/R1nkusahu" target="_blank" rel="noopener"
+            >R1nkusahu</a
+          >
+        </p>
+      </section>
+      <div class="content">
+        <header>
+          <p>Enter an application to estimate the chance of default.</p>
+          <div class="samples">
+            <button type="button" data-sample="low">
+              Fill low-risk sample
+            </button>
+            <button type="button" data-sample="high">
+              Fill high-risk sample
+            </button>
+          </div>
+        </header>
+        <main>
+          <form id="form">
+            <fieldset>
+              <legend>Applicant</legend>
+              <label
+                >Age<input
+                  name="person_age"
+                  type="number"
+                  min="18"
+                  max="100"
+                  required
+              /></label>
+              <label
+                >Annual income<input
+                  name="person_income"
+                  type="number"
+                  min="1"
+                  step="any"
+                  required
+              /></label>
+              <label
+                >Home ownership<select name="person_home_ownership">
+                  <option>RENT</option>
+                  <option>MORTGAGE</option>
+                  <option>OWN</option>
+                  <option>OTHER</option>
+                </select></label
+              >
+              <label
+                >Years employed<input
+                  name="person_emp_length"
+                  type="number"
+                  min="0"
+                  max="60"
+                  required
+              /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Loan</legend>
+              <label
+                >Purpose<select name="loan_intent">
+                  <option value="PERSONAL">Personal</option>
+                  <option value="EDUCATION">Education</option>
+                  <option value="MEDICAL">Medical</option>
+                  <option value="VENTURE">Venture</option>
+                  <option value="HOMEIMPROVEMENT">Home improvement</option>
+                  <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+                </select></label
+              >
+              <label
+                >Grade<select name="loan_grade">
+                  <option>A</option>
+                  <option>B</option>
+                  <option>C</option>
+                  <option>D</option>
+                  <option>E</option>
+                  <option>F</option>
+                  <option>G</option>
+                </select></label
+              >
+              <label
+                >Amount<input
+                  name="loan_amnt"
+                  type="number"
+                  min="1"
+                  step="any"
+                  required
+              /></label>
+              <label
+                >Interest rate (%)<input
+                  name="loan_int_rate"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="0.01"
+                  required
+              /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Credit history</legend>
+              <label
+                >Previous default<select name="cb_person_default_on_file">
+                  <option value="N">No</option>
+                  <option value="Y">Yes</option>
+                </select></label
+              >
+              <label
+                >History length (years)<input
+                  name="cb_person_cred_hist_length"
+                  type="number"
+                  min="0"
+                  max="60"
+                  required
+              /></label>
+            </fieldset>
+            <button id="submit" type="submit">Check risk</button>
+          </form>
+          <aside aria-live="polite">
+            <svg
+              viewBox="0 0 200 115"
+              role="img"
+              aria-label="Default probability gauge"
+            >
+              <path class="track" d="M20 100a80 80 0 0 1 160 0" />
+              <path id="arc" d="M20 100a80 80 0 0 1 160 0" pathLength="100" />
+              <line id="mark" x1="12" y1="100" x2="34" y2="100" />
+            </svg>
+            <output id="pct">–</output>
+            <h2 id="verdict">No result yet</h2>
+            <p id="detail">Fill in the form and select Check risk.</p>
+            <p>Loan is <strong id="ratio">–</strong> of annual income</p>
+          </aside>
+        </main>
+      </div>
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
 </html>
