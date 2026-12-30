@@ -1,0 +1,32 @@
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--muted:#5b6780;--line:#d5dbe6;--blue:#2f4bd8;--good:#12805c;--bad:#c2324a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:2rem 1rem;line-height:1.5}
+header,main{max-width:980px;margin:0 auto}
+header{margin-bottom:1.5rem}
+h1{font-size:2.25rem;font-weight:800;letter-spacing:-.02em}
+header p,aside p{color:var(--muted)}
+.samples{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+.samples button{background:none;border:1px solid var(--line);color:var(--ink);padding:.4rem .8rem}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem;align-items:start}
+form,aside{background:var(--card);border-radius:14px;padding:1.5rem}
+fieldset{border:0;padding:0 0 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+legend{font-weight:800;margin-bottom:.5rem}
+label{display:grid;gap:.25rem;font-size:.85rem;color:var(--muted)}
+input,select{width:100%;font:inherit;color:var(--ink);padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #2f4bd833}
+button{font:inherit;font-weight:600;border-radius:8px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#submit{width:100%;background:var(--blue);color:#fff;border:0;padding:.8rem;transition:transform .1s,opacity .2s}
+#submit:active{transform:scale(.98)}
+#submit:disabled{opacity:.6;cursor:wait}
+aside{position:sticky;top:1rem;text-align:center}
+svg{width:100%;max-width:280px}
+.track,#arc{fill:none;stroke-width:16;stroke:var(--line)}
+#arc{stroke:var(--tone,var(--blue));stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1),stroke .4s}
+#mark{stroke:var(--ink);stroke-width:2;transform-origin:100px 100px;opacity:0;transition:transform 1s,opacity .3s}
+output{display:block;font-size:3rem;font-weight:800;margin-top:-1rem;font-variant-numeric:tabular-nums}
+h2{color:var(--tone,var(--ink));margin:.25rem 0}
+#detail{margin-bottom:1rem}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:420px){fieldset{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
